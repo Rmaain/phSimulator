@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+body{
+    display:flex;
+}
+.tank {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+
+
+
+  border: 2px solid #2b6cb0;
+  border-top: 0px;  /* borda azul do pote */
+  overflow: hidden;
+  background: linear-gradient(#eaf3ff,#d7ecff); /* cor interna */
+}
+.water{
+    position:absolute;
+    left: 0px;
+    right:0px;
+    bottom:0px;
+    background: linear-gradient(#84c1ff,#4aa3ff);
+}
+#object{
+    position:absolute;
+    left:35%;
+    border-radius:100px;
+    background:linear-gradient(#ffd27a,#ffb86b);
+}
+.config{
+    font-size: 10px;
+    padding: 20px
+}
+    </style>
+</head>
+<body>
+    <div class="tank-wrap">
+  <div class="tank">
+    <div class="water"style="height:60%">
+        <div id="object" style="top:-30px;height:30px;width:30px"></div>
+    </div>
+  </div>
+</div>
+<div class="config">
+    <label for="liquid_density">densidade do liquido(kg/m3)</label>
+    <input type="range" id="liquid_density" name="liquid_density" min="0" max="100" value="20">
+    <p>Valor: <output id="ld_value"></output></p>
+    <label for="object_density">densidade do objeto(kg/m3)</label>
+    <input type="range" id="object_density" name="object_density" min="0" max="100" value="50">
+    <p>Valor: <output id="od_value"></output></p>
+    <button onclick="generate()">Gerar</button>
+</div>
+<script src="script.js"></script>
+</body>
+
+</html>
